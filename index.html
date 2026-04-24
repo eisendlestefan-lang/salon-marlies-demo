@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salon Marlies — Ihr Friseursalon in Brixen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose:    #8B4A5A;
+      --blush:   #F5EDE8;
+      --gold:    #C49A6C;
+      --dark:    #2C2320;
+      --mid:     #6B5B55;
+      --white:   #FDFAF8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--dark);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* ── DEMO BANNER ── */
+    .demo-banner {
+      background: var(--rose);
+      color: #fff;
+      text-align: center;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.03em;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .demo-banner strong { font-weight: 600; }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--white);
+      border-bottom: 1px solid #e8ddd8;
+      padding: 18px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 39px;
+      z-index: 999;
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--rose);
+      letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--mid);
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--rose); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--blush) 0%, #EDE0D8 60%, #E8D5C8 100%);
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      padding: 80px 5%;
+    }
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      width: 100%;
+    }
+    .hero-tag {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--dark);
+      margin-bottom: 24px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--rose);
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--mid);
+      line-height: 1.75;
+      margin-bottom: 36px;
+      max-width: 420px;
+    }
+    .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 14px 30px;
+      border-radius: 3px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s;
+    }
+    .btn-primary { background: var(--rose); color: #fff; }
+    .btn-primary:hover { background: #7a3d4e; }
+    .btn-outline { background: transparent; color: var(--rose); border: 1.5px solid var(--rose); }
+    .btn-outline:hover { background: var(--rose); color: #fff; }
+
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: flex-end;
+    }
+    .hero-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 24px 28px;
+      box-shadow: 0 4px 24px rgba(44,35,32,0.08);
+      width: 100%;
+      max-width: 340px;
+    }
+    .hero-card-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .hero-card-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--rose);
+    }
+    .hero-card-sub {
+      font-size: 13px;
+      color: var(--mid);
+      margin-top: 4px;
+    }
+    .hero-cards-row {
+      display: flex;
+      gap: 12px;
+      width: 100%;
+      max-width: 340px;
+    }
+    .hero-cards-row .hero-card {
+      flex: 1;
+      max-width: none;
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 90px 5%; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--dark);
+      margin-bottom: 20px;
+    }
+    .section-sub {
+      font-size: 1rem;
+      color: var(--mid);
+      line-height: 1.75;
+      max-width: 560px;
+    }
+
+    /* ── ABOUT ── */
+    .about { background: var(--white); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+    .about-text p {
+      font-size: 1rem;
+      color: var(--mid);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 32px;
+    }
+    .feature-item {
+      background: var(--blush);
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .feature-icon { font-size: 1.4rem; margin-bottom: 8px; }
+    .feature-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+    .feature-text { font-size: 13px; color: var(--mid); line-height: 1.5; }
+
+    .about-visual {
+      background: linear-gradient(135deg, var(--blush), #e8d5c8);
+      border-radius: 16px;
+      padding: 50px 40px;
+      text-align: center;
+    }
+    .about-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      color: var(--rose);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    .about-quote-attr {
+      font-size: 13px;
+      color: var(--mid);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── SERVICES ── */
+    .services { background: var(--blush); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 50px;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 36px 28px;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .service-card:hover {
+      box-shadow: 0 8px 32px rgba(139,74,90,0.12);
+      transform: translateY(-4px);
+    }
+    .service-icon { font-size: 1.8rem; margin-bottom: 16px; }
+    .service-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 12px;
+    }
+    .service-desc {
+      font-size: 14px;
+      color: var(--mid);
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+    .service-list {
+      list-style: none;
+      border-top: 1px solid #e8ddd8;
+      padding-top: 16px;
+    }
+    .service-list li {
+      font-size: 13px;
+      color: var(--mid);
+      padding: 5px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .service-list li::after {
+      content: '→';
+      color: var(--gold);
+      font-size: 12px;
+    }
+
+    /* ── TEAM ── */
+    .team { background: var(--white); }
+    .team-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+      margin-top: 40px;
+    }
+    .team-text h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 300;
+      color: var(--dark);
+      margin-bottom: 16px;
+    }
+    .team-text p {
+      font-size: 1rem;
+      color: var(--mid);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+    .team-badges {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+    .badge {
+      background: var(--blush);
+      color: var(--rose);
+      padding: 7px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .team-card {
+      background: linear-gradient(135deg, var(--rose) 0%, #7a3d4e 100%);
+      border-radius: 16px;
+      padding: 48px 40px;
+      color: #fff;
+      text-align: center;
+    }
+    .team-card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 300;
+      margin-bottom: 8px;
+    }
+    .team-card-role {
+      font-size: 13px;
+      opacity: 0.8;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .team-card-divider {
+      width: 40px;
+      height: 1px;
+      background: rgba(255,255,255,0.4);
+      margin: 0 auto 24px;
+    }
+    .team-card-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      opacity: 0.9;
+      line-height: 1.5;
+    }
+
+    /* ── CONTACT ── */
+    .contact { background: var(--blush); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      margin-top: 50px;
+    }
+    .contact-info h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 300;
+      margin-bottom: 28px;
+      color: var(--dark);
+    }
+    .contact-item {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 22px;
+      align-items: flex-start;
+    }
+    .contact-icon { font-size: 1.2rem; margin-top: 2px; flex-shrink: 0; }
+    .contact-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 3px;
+    }
+    .contact-value { font-size: 15px; color: var(--dark); }
+    .contact-form {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 36px;
+      box-shadow: 0 4px 20px rgba(44,35,32,0.06);
+    }
+    .contact-form h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      margin-bottom: 24px;
+      color: var(--dark);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--mid);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #e0d5cf;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--dark);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--rose);
+    }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.7);
+      padding: 40px 5%;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      color: #fff;
+      font-weight: 300;
+      margin-bottom: 12px;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      margin: 16px 0;
+      list-style: none;
+    }
+    .footer-links a {
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: #fff; }
+    .footer-copy { font-size: 12px; opacity: 0.5; margin-top: 12px; }
+
+    /* ── DEMO OVERLAY ── */
+    .demo-overlay {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--dark);
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 8px;
+      font-size: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+      z-index: 9999;
+      max-width: 240px;
+      line-height: 1.5;
+    }
+    .demo-overlay strong { color: var(--gold); display: block; margin-bottom: 4px; }
+
+    @media (max-width: 768px) {
+      .hero-inner, .about-grid, .services-grid,
+      .team-grid, .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      nav { flex-direction: column; gap: 12px; top: 39px; }
+      .nav-links { gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- DEMO BANNER -->
+  <div class="demo-banner">
+    ⚠️ <strong>Demo-Vorschau</strong> — Diese Website wurde als unverbindlicher Entwurf erstellt. Kein offizieller Auftritt von Salon Marlies.
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Salon Marlies</a>
+    <ul class="nav-links">
+      <li><a href="#about">Über uns</a></li>
+      <li><a href="#services">Leistungen</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-tag">Ihr Friseursalon in Brixen</div>
+        <h1>Schönheit,<br><em>die bleibt.</em></h1>
+        <p class="hero-sub">
+          Schnitt, Farbe und Pflege — individuell auf Sie abgestimmt.
+          Mit viel Gefühl für Ihr Haar und echter Handwerkskunst im Herzen von Brixen.
+        </p>
+        <div class="hero-cta">
+          <a href="#kontakt" class="btn btn-primary">Termin anfragen</a>
+          <a href="#services" class="btn btn-outline">Leistungen ansehen</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="hero-card-label">Ihr Salon</div>
+          <div class="hero-card-value">Brixen</div>
+          <div class="hero-card-sub">Trattengasse 11 · mitten in der Stadt</div>
+        </div>
+        <div class="hero-cards-row">
+          <div class="hero-card">
+            <div class="hero-card-label">Fokus</div>
+            <div class="hero-card-value" style="font-size:1.2rem">✂️ Cut</div>
+            <div class="hero-card-sub">Damen & Herren</div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-card-label">Stil</div>
+            <div class="hero-card-value" style="font-size:1.2rem">🎨 Color</div>
+            <div class="hero-card-sub">Farbe & Highlights</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-text">
+          <div class="section-label">Unsere Geschichte</div>
+          <h2 class="section-title">Brixen kennt uns —<br>seit Jahren</h2>
+          <p>
+            Salon Marlies steht für persönliche Betreuung, handwerkliche Sorgfalt und ein echtes Gespür før das, was Ihr Haar braucht. Bei uns ist jeder Besuch mehr als ein Friseurtermin.
+          </p>
+          <p>
+            Wir nehmen uns Zeit für Sie — før Ihre Wünsche, Ihren Typ, Ihren Stil. Ob klassischer Schnitt, moderne Farbe oder intensive Pflege: Qualität steht bei uns immer an erster Stelle.
+          </p>
+          <div class="about-features">
+            <div class="feature-item">
+              <div class="feature-icon">✂️</div>
+              <div class="feature-title">Schnitt & Styling</div>
+              <div class="feature-text">Präzise Schnitte für Damen und Herren</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">🎨</div>
+              <div class="feature-title">Farbe & Highlights</div>
+              <div class="feature-text">Von natürlich bis ausdrucksstark</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">🌿</div>
+              <div class="feature-title">Haarpflege</div>
+              <div class="feature-text">Intensive Treatments für Ihr Haar</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">💆</div>
+              <div class="feature-title">Wohlbefinden</div>
+              <div class="feature-text">Ein Salon, in dem Sie sich wohlfühlen</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-visual">
+          <div class="about-quote">
+            „Jedes Haar erzählt eine Geschichte — wir helfen, sie schön zu gestalten."
+          </div>
+          <div class="about-quote-attr">Salon Marlies · Brixen</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="section-inner">
+      <div class="section-label">Was wir für Sie tun</div>
+      <h2 class="section-title">Unsere Leistungen</h2>
+      <p class="section-sub">Vom Schnitt über Farbe bis zur Tiefenpflege — alles, was Ihr Haar verdient.</p>
+      <div class="services-grid">
+
+        <div class="service-card">
+          <div class="service-icon">✂️</div>
+          <div class="service-name">Schnitt</div>
+          <p class="service-desc">Präzise Schnitte, die zu Ihnen passen — für Damen und Herren, klassisch oder modern.</p>
+          <ul class="service-list">
+            <li>Damen-Schnitt</li>
+            <li>Herren-Schnitt</li>
+            <li>Waschen & Föhnen</li>
+            <li>Styling & Finishing</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🎨</div>
+          <div class="service-name">Farbe</div>
+          <p class="service-desc">Von sanften Tönen bis zu ausdrucksstarken Farbveränderungen — immer auf Ihren Typ abgestimmt.</p>
+          <ul class="service-list">
+            <li>Ansatz färben</li>
+            <li>Komplettfärbung</li>
+            <li>Highlights & Strähnchen</li>
+            <li>Balayage</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🌿</div>
+          <div class="service-name">Pflege</div>
+          <p class="service-desc">Intensive Pflegebehandlungen, die Ihr Haar von innen heraus stärken und zum Strahlen bringen.</p>
+          <ul class="service-list">
+            <li>Tiefenpflege-Maske</li>
+            <li>Keratin-Behandlung</li>
+            <li>Kopfhautpflege</li>
+            <li>Regenerations-Kur</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="team" id="team">
+    <div class="section-inner">
+      <div class="team-grid">
+        <div class="team-text">
+          <div class="section-label">Ihr Team</div>
+          <h3>Mit Leidenschaft<br>für schönes Haar</h3>
+          <p>
+            Hinter Salon Marlies steckt echte Begeisterung før das Handwerk. Wir bilden uns laufend weiter, arbeiten mit hochwertigen Produkten und haben immer ein offenes Ohr für Ihre Wünsche.
+          </p>
+          <p>
+            Ob Sie einen neuen Look ausprobieren oder Ihrem bewährten Stil treu bleiben möchten — wir begleiten Sie dabei.
+          </p>
+          <div class="team-badges">
+            <span class="badge">Damen & Herren</span>
+            <span class="badge">Farbberatung</span>
+            <span class="badge">Brixen</span>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-card-name">Salon Marlies</div>
+          <div class="team-card-role">Ihr Friseursalon · Brixen</div>
+          <div class="team-card-divider"></div>
+          <div class="team-card-tagline">„Schönheit beginnt damit, sich gut zu fühlen."</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="kontakt">
+    <div class="section-inner">
+      <div class="section-label">Wir sind før Sie da</div>
+      <h2 class="section-title">Termin & Kontakt</h2>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Besuchen Sie uns in Brixen</h3>
+
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-label">Adresse</div>
+              <div class="contact-value">Trattengasse 11<br>39042 Brixen (BZ), Südtirol</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div class="contact-label">Telefon</div>
+              <div class="contact-value">0472 838692</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <div class="contact-label">E-Mail</div>
+              <div class="contact-value">pattisselena@yahoo.de</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">🕐</div>
+            <div>
+              <div class="contact-label">Öffnungszeiten</div>
+              <div class="contact-value">Di–Fr: 8:30 – 18:00 Uhr<br>Sa: 8:00 – 13:00 Uhr</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form">
+          <h3>Termin anfragen</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Vorname</label>
+              <input type="text" placeholder="Maria">
+            </div>
+            <div class="form-group">
+              <label>Nachname</label>
+              <input type="text" placeholder="Muster">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Telefon / WhatsApp</label>
+            <input type="tel" placeholder="+39 333 000 0000">
+          </div>
+          <div class="form-group">
+            <label>Gewünschte Leistung</label>
+            <select>
+              <option value="">Bitte wählen …</option>
+              <option>Schnitt Damen</option>
+              <option>Schnitt Herren</option>
+              <option>Färben / Highlights</option>
+              <option>Pflege / Treatment</option>
+              <option>Beratungsgespräch</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Nachricht (optional)</label>
+            <textarea placeholder="Ihr Anliegen …"></textarea>
+          </div>
+          <button class="btn btn-primary" style="width:100%">Anfrage senden</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Salon Marlies</div>
+    <ul class="footer-links">
+      <li><a href="#about">Über uns</a></li>
+      <li><a href="#services">Leistungen</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Salon Marlies · Trattengasse 11, Brixen · Diese Seite ist ein unverbindlicher Demo-Entwurf</p>
+  </footer>
+
+  <!-- DEMO OVERLAY -->
+  <div class="demo-overlay">
+    <strong>🔍 Demo-Vorschau</strong>
+    Unverbindlicher Website-Entwurf für Salon Marlies, Brixen.
+  </div>
+
+</body>
+</html>
